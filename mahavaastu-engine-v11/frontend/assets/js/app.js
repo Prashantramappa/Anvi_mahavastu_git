@@ -266,7 +266,7 @@ function renderProtractorOverlay() {
   const rPada = 258 * state.scale;
   const rZone = 195 * state.scale;
   const ndev = state.property.north_deviation || 0;
-  const ringColor = state.protractorLocked ? "#22c55e" : "#38bdf8";
+  const ringColor = state.protractorLocked ? "#70c68d" : "#d6b66e";
 
   let html = "";
   if (state.tracedCornersSvg.length >= 2) {
@@ -280,18 +280,18 @@ function renderProtractorOverlay() {
   html += `<g opacity="${state.opacity}">`;
   html += `<circle cx="${cx}" cy="${cy}" r="${rOuter}" fill="none" stroke="${ringColor}" stroke-width="2.2"/>`;
   html += `<circle cx="${cx}" cy="${cy}" r="${rPada}" fill="none" stroke="#64748b" stroke-width="1.5"/>`;
-  html += `<circle cx="${cx}" cy="${cy}" r="${rZone}" fill="none" stroke="#475569" stroke-width="1"/>`;
+  html += `<circle cx="${cx}" cy="${cy}" r="${rZone}" fill="none" stroke="#496054" stroke-width="1"/>`;
   html += `<line x1="${cx - 20}" y1="${cy}" x2="${cx + 20}" y2="${cy}" stroke="#f59e0b" stroke-width="2.2"/>`;
   html += `<line x1="${cx}" y1="${cy - 20}" x2="${cx}" y2="${cy + 20}" stroke="#f59e0b" stroke-width="2.2"/>`;
 
   for (let d = 0; d < 360; d += 5) {
     const v = dirVec(d, ndev);
     const inner = (d % 15 === 0) ? rOuter - 12 : rOuter - 6;
-    html += `<line x1="${cx + inner*v.dx}" y1="${cy + inner*v.dy}" x2="${cx + rOuter*v.dx}" y2="${cy + rOuter*v.dy}" stroke="#94a3b8" stroke-width="${d % 15 === 0 ? 1.5 : 0.7}"/>`;
+    html += `<line x1="${cx + inner*v.dx}" y1="${cy + inner*v.dy}" x2="${cx + rOuter*v.dx}" y2="${cy + rOuter*v.dy}" stroke="#a9b8ae" stroke-width="${d % 15 === 0 ? 1.5 : 0.7}"/>`;
     if (d % 15 === 0) {
       const lx = cx + (rOuter + 18) * v.dx, ly = cy + (rOuter + 18) * v.dy;
       const isN = (d === 0), isS = (d === 180);
-      const col = isN ? "#ef4444" : (isS ? "#38bdf8" : "#e2e8f0");
+      const col = isN ? "#ef8374" : (isS ? "#d6b66e" : "#edf1e8");
       const txt = isN ? "N 0°" : (isS ? "S 180°" : d + "°");
       html += `<text x="${lx}" y="${ly}" fill="${col}" font-size="${(isN||isS) ? 12 : 10}" font-weight="${(isN||isS) ? 'bold' : 'normal'}" text-anchor="middle" dominant-baseline="middle">${txt}</text>`;
     }
@@ -299,18 +299,18 @@ function renderProtractorOverlay() {
 
   for (const z of ZONES_16_SPEC) {
     const v = dirVec(z.start, ndev);
-    html += `<line x1="${cx}" y1="${cy}" x2="${cx + rPada*v.dx}" y2="${cy + rPada*v.dy}" stroke="#475569" stroke-width="1" stroke-dasharray="4,3"/>`;
+    html += `<line x1="${cx}" y1="${cy}" x2="${cx + rPada*v.dx}" y2="${cy + rPada*v.dy}" stroke="#496054" stroke-width="1" stroke-dasharray="4,3"/>`;
     const mv = dirVec(z.start + 11.25, ndev);
-    html += `<text x="${cx + rZone*0.78*mv.dx}" y="${cy + rZone*0.78*mv.dy}" fill="#38bdf8" font-size="12" font-weight="bold" text-anchor="middle" dominant-baseline="middle">${z.code}</text>`;
+    html += `<text x="${cx + rZone*0.78*mv.dx}" y="${cy + rZone*0.78*mv.dy}" fill="#d6b66e" font-size="12" font-weight="bold" text-anchor="middle" dominant-baseline="middle">${z.code}</text>`;
   }
 
   for (let i = 0; i < 32; i++) {
     const startDeg = i * 11.25;
     const v = dirVec(startDeg, ndev);
-    html += `<line x1="${cx + rZone*v.dx}" y1="${cy + rZone*v.dy}" x2="${cx + rOuter*v.dx}" y2="${cy + rOuter*v.dy}" stroke="#334155" stroke-width="0.8"/>`;
+    html += `<line x1="${cx + rZone*v.dx}" y1="${cy + rZone*v.dy}" x2="${cx + rOuter*v.dx}" y2="${cy + rOuter*v.dy}" stroke="#31443b" stroke-width="0.8"/>`;
     const mv = dirVec(startDeg + 5.625, ndev);
     const isBest = ["N3","N4","E3","E4","S3","S4","W3","W4"].includes(PADAS_32_CODES[i]);
-    html += `<text x="${cx + ((rPada+rOuter)/2)*mv.dx}" y="${cy + ((rPada+rOuter)/2)*mv.dy}" fill="${isBest ? '#22c55e' : '#cbd5e1'}" font-size="9" font-weight="bold" text-anchor="middle" dominant-baseline="middle">${PADAS_32_CODES[i]}</text>`;
+    html += `<text x="${cx + ((rPada+rOuter)/2)*mv.dx}" y="${cy + ((rPada+rOuter)/2)*mv.dy}" fill="${isBest ? '#70c68d' : '#d1dbd2'}" font-size="9" font-weight="bold" text-anchor="middle" dominant-baseline="middle">${PADAS_32_CODES[i]}</text>`;
   }
 
   if (!state.protractorLocked) {
@@ -325,7 +325,7 @@ function renderProtractorOverlay() {
   // Draw Color-Coded Category Markers + Status Badge (✓ / ! / ✕)
   const pw = state.property.plot_width, pl = state.property.plot_length;
   for (const rm of state.property.rooms) {
-    const meta = CATEGORY_META[rm.room_type] || { label: rm.name, color: "#38bdf8", short: "PT" };
+    const meta = CATEGORY_META[rm.room_type] || { label: rm.name, color: "#d6b66e", short: "PT" };
     const xNorm = (rm.anchor[0] - pw / 2) / (pw / 2);
     const yNorm = (rm.anchor[1] - pl / 2) / (pl / 2);
     const sx = cx - xNorm * (rZone * 0.9);
@@ -339,7 +339,7 @@ function renderProtractorOverlay() {
       if (ev) {
         const sCol = ev.status === "PASS" ? "#22c55e" : (ev.status === "VIOLATION" ? "#ef4444" : "#eab308");
         const sSym = ev.status === "PASS" ? "✓" : (ev.status === "VIOLATION" ? "✕" : "!");
-        html += `<circle cx="${sx + 10}" cy="${sy - 10}" r="7" fill="${sCol}" stroke="#0f172a" stroke-width="1.5"/>`;
+        html += `<circle cx="${sx + 10}" cy="${sy - 10}" r="7" fill="${sCol}" stroke="#101a17" stroke-width="1.5"/>`;
         html += `<text x="${sx + 10}" y="${sy - 9.5}" fill="#ffffff" font-size="8.5" font-weight="bold" text-anchor="middle" dominant-baseline="middle">${sSym}</text>`;
       }
     }
@@ -365,7 +365,7 @@ async function confirmAndRunAnalysis() {
     document.getElementById("kpImpactBox").innerHTML = findings.map(f => `
       <div class="card">
         <div><b>KP ${f.planet} -> Zone ${f.zone}</b> <span class="badge ${f.vastu_classification === 'POSITIVE' ? 'PASS' : 'VIOLATION'}">${f.vastu_balance}</span></div>
-        <div style="font-size:11px;color:#cbd5e1;margin-top:3px">${f.what_to_do}</div>
+        <div style="font-size:11px;color:#d1dbd2;margin-top:3px">${f.what_to_do}</div>
       </div>`).join("");
   } else {
     document.getElementById("kpChartBox").innerHTML = "No KP Astrology birth details entered.";
@@ -400,14 +400,14 @@ function renderConsolidatedReview() {
   const exts = state.analysis.zone_analysis.filter(z => z.balance_status === "EXTENDED");
   const srcNote = state.property.plot_polygon ? "From traced plot boundary" : `From ${state.property.plot_width}x${state.property.plot_length} ft plot`;
   document.getElementById("cutExtBox").innerHTML = `
-    <div style="font-size:11px;color:#38bdf8;margin-bottom:4px"><b>Cut &amp; Extended</b> (${srcNote})</div>
+    <div style="font-size:11px;color:#d6b66e;margin-bottom:4px"><b>Cut &amp; Extended</b> (${srcNote})</div>
     <div><b>Extended:</b> ${exts.length ? exts.map(z => `<span class="badge CAUTION">${z.zone} (${z.area_pct}%)</span>`).join(" ") : "None"}</div>
     <div style="margin-top:4px"><b>Cut:</b> ${cuts.length ? cuts.map(z => `<span class="badge VIOLATION">${z.zone} (${z.area_pct}%)</span>`).join(" ") : "None"}</div>
   `;
 
   // 3. Grouped Consolidated Review by Category
   if (!rooms.length) {
-    document.getElementById("objList").innerHTML = `<div class="card" style="color:#94a3b8">No points placed yet. Pick a color-coded tool on the left and click on the floor plan.</div>`;
+    document.getElementById("objList").innerHTML = `<div class="card" style="color:#a9b8ae">No points placed yet. Pick a color-coded tool on the left and click on the floor plan.</div>`;
   } else {
     const grouped = {};
     for (const r of rooms) {
@@ -416,13 +416,13 @@ function renderConsolidatedReview() {
     }
     let html = "";
     for (const [rtype, items] of Object.entries(grouped)) {
-      const meta = CATEGORY_META[rtype] || { label: rtype, color: "#38bdf8" };
+      const meta = CATEGORY_META[rtype] || { label: rtype, color: "#d6b66e" };
       html += `<div class="card" style="border-left:4px solid ${meta.color}">
-        <div style="font-weight:700;margin-bottom:5px;color:#f8fafc"><span class="cat-dot" style="background:${meta.color}"></span>${meta.label} (${items.length})</div>`;
+        <div style="font-weight:700;margin-bottom:5px;color:#edf1e8"><span class="cat-dot" style="background:${meta.color}"></span>${meta.label} (${items.length})</div>`;
       for (const r of items) {
-        html += `<div style="padding:4px 0;border-top:1px solid #1e293b">
+        html += `<div style="padding:4px 0;border-top:1px solid #31443b">
           <div><b>Zone ${r.primary_zone}</b> | Pada ${r.pada.code} (${r.pada.devta}) <span class="badge ${r.status}">${r.status}</span></div>
-          <div style="font-size:11px;color:#94a3b8">${r.explanation}</div>
+          <div style="font-size:11px;color:#a9b8ae">${r.explanation}</div>
         </div>`;
       }
       html += `</div>`;
@@ -435,7 +435,7 @@ function renderConsolidatedReview() {
     ? `<h2>Priority MahaVastu Fixes (${state.analysis.remedies.length})</h2>` + state.analysis.remedies.map(m => `
       <div class="card" style="border-left:4px solid #ef4444">
         <div><b>${m.title}</b> <span class="badge CAUTION">${m.remedy_type}</span></div>
-        <div style="font-size:11px;color:#cbd5e1;margin-top:3px">${m.description}</div>
+        <div style="font-size:11px;color:#d1dbd2;margin-top:3px">${m.description}</div>
       </div>`).join("")
     : (rooms.length ? `<div class="card" style="border-left:4px solid #22c55e;color:#dcfce7">All placed points satisfy MahaVastu rules!</div>` : "");
 }

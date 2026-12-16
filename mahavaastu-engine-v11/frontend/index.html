@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MahaVastu Planner v11 — Color-Coded Marking & Consolidated Review</title>
-  <link rel="stylesheet" href="/assets/css/styles.css?v=11" />
+  <title>Vastu View by Anvi Developers</title>
+  <link rel="stylesheet" href="/assets/css/styles.css?v=12" />
 </head>
 <body>
   <header>
-    <h1>MahaVastu Planner <span style="font-size:11px;color:#94a3b8">v11</span></h1>
+    <h1>Vastu View <span class="brand-byline">by Anvi Developers</span></h1>
     <div class="stepper">
       <span id="step1Badge" class="step active">1. Inputs</span>
       <span id="step2Badge" class="step">2. Upload &amp; Lock</span>
@@ -30,7 +30,7 @@
     <aside>
       <h2>1. Plot Boundary &amp; Protractor (N = Bottom)</h2>
       <div class="card">
-        <p id="lockStatusMsg" style="font-size:11px;color:#f59e0b;margin-bottom:6px">
+        <p id="lockStatusMsg" style="font-size:11px;color:#d6b66e;margin-bottom:6px">
           1) Trace plot corners (optional) or drag protractor to plot center.<br/>
           2) Rotate red <b>N 0°</b> handle, then click <b>OK — Lock Protractor</b>.
         </p>
@@ -52,7 +52,7 @@
           <button class="secondary nudge-btn" onclick="setRotation(180)" disabled>N Top (180°)</button>
         </div>
 
-        <hr style="border-color:#334155;margin:7px 0"/>
+        <hr style="border-color:#31443b;margin:7px 0"/>
         <label>Center X: <span id="cxVal">0 px</span> | Y: <span id="cyVal">0 px</span></label>
         <input id="cxSlider" type="range" min="-300" max="300" value="0" oninput="updateProtractorOnly()" style="width:100%" disabled />
         <input id="cySlider" type="range" min="-300" max="300" value="0" oninput="updateProtractorOnly()" style="width:100%" disabled />
@@ -65,7 +65,7 @@
 
       <h2>2. Select Color-Coded Tool &amp; Click Plan</h2>
       <div class="card">
-        <p style="font-size:11px;color:#94a3b8;margin-bottom:6px">Pick a category below, then click on the floor plan to drop points. When done, click <b>Get Consolidated Review</b>.</p>
+        <p style="font-size:11px;color:#a9b8ae;margin-bottom:6px">Pick a category below, then click on the floor plan to drop points. When done, click <b>Get Consolidated Review</b>.</p>
         <div class="mark-grid">
           <button class="mark-btn active" data-type="entrance" onclick="selectMarkType('entrance', this)" disabled><span class="cat-dot" style="background:#0ea5e9"></span>Main Door</button>
           <button class="mark-btn" data-type="wc_seat" onclick="selectMarkType('wc_seat', this)" disabled><span class="cat-dot" style="background:#a855f7"></span>Toilet / WC</button>
@@ -116,11 +116,11 @@
         <div class="stat-box viol"><div class="num" id="cntViol">0</div><div class="lbl">Defect</div></div>
       </div>
 
-      <div id="cutExtBox" class="card" style="color:#94a3b8;font-size:11.5px">
+      <div id="cutExtBox" class="card" style="color:#a9b8ae;font-size:11.5px">
         Cut &amp; Extended zones will appear here after clicking <b>Get Consolidated Review</b>.
       </div>
 
-      <div id="analysisPlaceholder" class="card" style="color:#94a3b8">
+      <div id="analysisPlaceholder" class="card" style="color:#a9b8ae">
         1. Lock the protractor.<br/>
         2. Pick each color-coded tool on the left (Main Door, Toilet, Pooja, Stove, Bed, Stairs, Lift) and click on the floor plan.<br/>
         3. Click <b>Get Consolidated Review</b> for the complete grouped assessment &amp; authentic remedies.
@@ -129,7 +129,7 @@
       <div id="remList"></div>
 
       <h2>KP Astrology Chart &amp; Impact</h2>
-      <div id="kpChartBox" class="card" style="text-align:center;color:#94a3b8">
+      <div id="kpChartBox" class="card" style="text-align:center;color:#a9b8ae">
         KP Chart will appear here after <b>Get Consolidated Review</b> (if DOB, Time, Lat &amp; Lon entered).
       </div>
       <div id="kpImpactBox"></div>
@@ -137,8 +137,8 @@
   </div>
 
   <div class="hud">
-    <span id="hudHint">v11 | Distinct Color per Category + ✓/!/✕ Vastu Status Badge on every placed point</span>
-    <span id="hudLive" style="margin-left:auto;color:#38bdf8">Waiting for inputs &amp; floor plan</span>
+    <span id="hudHint">Distinct Color per Category + ✓/!/✕ Vastu Status Badge on every placed point</span>
+    <span id="hudLive" style="margin-left:auto;color:#d6b66e">Waiting for inputs &amp; floor plan</span>
   </div>
 
   <!-- STEP 1: INPUT-FIRST MODAL -->
@@ -151,8 +151,8 @@
         <div><label>Plot Width (ft)</label><input id="inW" type="number" step="0.1" value="40" style="width:100%"/></div>
         <div><label>Plot Length (ft)</label><input id="inL" type="number" step="0.1" value="60" style="width:100%"/></div>
       </div>
-      <hr style="border-color:#334155;margin:10px 0"/>
-      <h3 style="font-size:13px;color:#38bdf8;margin-bottom:6px">Optional KP Astrology Details (Latitude &amp; Longitude)</h3>
+      <hr style="border-color:#31443b;margin:10px 0"/>
+      <h3 style="font-size:13px;color:#d6b66e;margin-bottom:6px">Optional KP Astrology Details (Latitude &amp; Longitude)</h3>
       <div class="grid-2">
         <div><label>Full Name</label><input id="kpName" placeholder="e.g. Smith" style="width:100%"/></div>
         <div><label>Date of Birth</label><input id="kpDob" type="date" style="width:100%"/></div>
@@ -167,8 +167,8 @@
     </div>
   </div>
 
-  <script src="/assets/js/config.js?v=11"></script>
-  <script src="/assets/js/api.js?v=11"></script>
-  <script src="/assets/js/app.js?v=11"></script>
+  <script src="/assets/js/config.js?v=12"></script>
+  <script src="/assets/js/api.js?v=12"></script>
+  <script src="/assets/js/app.js?v=12"></script>
 </body>
 </html>
