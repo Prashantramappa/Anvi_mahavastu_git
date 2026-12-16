@@ -1,0 +1,11 @@
+.git
+.venv
+venv
+__pycache__
+*.py[cod]
+.pytest_cache
+.mypy_cache
+.ruff_cache
+mahavaastu-engine-v11/.venv
+mahavaastu-engine-v11/generated-private-reports
+mahavaastu-engine-v11/.pytest_cache
