@@ -1,4 +1,4 @@
-# MahaVastu Planner
+# Vastu View by Anvi Developers 
 
 MahaVastu Planner is a Python application for plot geometry, orientation, Vastu
 analysis, floor-plan visualization, and PDF report generation. It includes a
