@@ -1,8 +1,9 @@
-# Vastu View by Anvi Developers 
+# Vastu View by Anvi Developers
 
-MahaVastu Planner is a Python application for plot geometry, orientation, Vastu
-analysis, floor-plan visualization, and PDF report generation. It includes a
-FastAPI backend, a static browser-based frontend, and a calculation engine.
+Vastu View by Anvi Developers is a Python application for plot geometry,
+orientation, Vastu analysis, floor-plan visualization, and PDF report
+generation. It includes a FastAPI backend, a static browser-based frontend,
+and a calculation engine.
 
 ## Run locally
 
@@ -27,7 +28,7 @@ Alternatively, run `scripts/run_local.sh` from `mahavaastu-engine-v11`.
 Run these commands from the repository root:
 
 ```bash
-docker build -t mahavaastu-planner .
+docker build --no-cache -t mahavaastu-planner .
 docker run --rm --name mahavaastu-planner \
   -p 8000:8000 \
   -v mahavaastu-reports:/app/generated-private-reports \
@@ -37,6 +38,14 @@ docker run --rm --name mahavaastu-planner \
 Then open <http://localhost:8000/>. The container listens on port `8000`; when
 deploying to a container platform, configure it to route traffic to that port.
 The named volume keeps generated PDF reports when the container is replaced.
+
+### Deploy to Render with Docker
+
+Create a Render Web Service and select **Docker** as the runtime. Keep
+**Root Directory** empty so Render uses the repository root, where the
+Dockerfile and its build context are located. Leave **Build Command** and
+**Start Command** empty; Render builds and starts the Dockerfile. The container
+uses Render's `PORT` environment variable (defaulting to `8000` for local runs).
 
 ## Deployment notes
 
@@ -51,5 +60,5 @@ authentication and restrict the API's current permissive CORS policy.
 ```bash
 cd mahavaastu-engine-v11
 python -m pip install -r requirements.txt
-python -m pytest -q
+python -m pytest -q 
 ```
