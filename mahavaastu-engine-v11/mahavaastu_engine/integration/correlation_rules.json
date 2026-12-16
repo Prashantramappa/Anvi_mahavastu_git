@@ -1,0 +1,39 @@
+{
+  "version": "1.0.0",
+  "planet_to_zones": {
+    "Sun": [
+      "E",
+      "ENE"
+    ],
+    "Moon": [
+      "NW",
+      "NNW"
+    ],
+    "Mars": [
+      "S",
+      "SSE"
+    ],
+    "Mercury": [
+      "N",
+      "NNE"
+    ],
+    "Jupiter": [
+      "NE"
+    ],
+    "Venus": [
+      "SE"
+    ],
+    "Saturn": [
+      "W",
+      "WSW"
+    ],
+    "Rahu": [
+      "SW",
+      "SSW"
+    ],
+    "Ketu": [
+      "WNW",
+      "ESE"
+    ]
+  }
+}

@@ -1,0 +1,707 @@
+{
+  "ruleset_id": "mahavaastu_dxf_verified",
+  "version": "1.0.0",
+  "source": "reference/mahavaastu_protractor_16_zones_32_padas.dxf",
+  "status": "verified_geometry_provisional_remedies",
+  "north_bearing": 0.0,
+  "zones_16": [
+    {
+      "code": "N",
+      "name": "North",
+      "start": 348.75,
+      "end": 11.25,
+      "element": "Water",
+      "attribute": "Money & Opportunities",
+      "rec_colors": [
+        "Blue",
+        "Black",
+        "Off-White"
+      ],
+      "avoid_colors": [
+        "Red",
+        "Yellow",
+        "Pink"
+      ]
+    },
+    {
+      "code": "NNE",
+      "name": "North-North-East",
+      "start": 11.25,
+      "end": 33.75,
+      "element": "Water",
+      "attribute": "Health & Immunity",
+      "rec_colors": [
+        "Blue",
+        "Light Green"
+      ],
+      "avoid_colors": [
+        "Red",
+        "Yellow",
+        "Orange"
+      ]
+    },
+    {
+      "code": "NE",
+      "name": "North-East",
+      "start": 33.75,
+      "end": 56.25,
+      "element": "Water",
+      "attribute": "Clarity of Mind",
+      "rec_colors": [
+        "Blue",
+        "Cream",
+        "Light Yellow"
+      ],
+      "avoid_colors": [
+        "Red",
+        "Dark Grey"
+      ]
+    },
+    {
+      "code": "ENE",
+      "name": "East-North-East",
+      "start": 56.25,
+      "end": 78.75,
+      "element": "Air",
+      "attribute": "Fun & Recreation",
+      "rec_colors": [
+        "Green",
+        "Light Blue"
+      ],
+      "avoid_colors": [
+        "White",
+        "Grey",
+        "Yellow"
+      ]
+    },
+    {
+      "code": "E",
+      "name": "East",
+      "start": 78.75,
+      "end": 101.25,
+      "element": "Air",
+      "attribute": "Social Associations",
+      "rec_colors": [
+        "Green",
+        "Brown"
+      ],
+      "avoid_colors": [
+        "White",
+        "Grey",
+        "Yellow"
+      ]
+    },
+    {
+      "code": "ESE",
+      "name": "East-South-East",
+      "start": 101.25,
+      "end": 123.75,
+      "element": "Air",
+      "attribute": "Anxiety & Churning",
+      "rec_colors": [
+        "Green",
+        "Light Brown"
+      ],
+      "avoid_colors": [
+        "White",
+        "Grey",
+        "Red"
+      ]
+    },
+    {
+      "code": "SE",
+      "name": "South-East",
+      "start": 123.75,
+      "end": 146.25,
+      "element": "Fire",
+      "attribute": "Cash & Liquidity",
+      "rec_colors": [
+        "Red",
+        "Pink",
+        "Orange"
+      ],
+      "avoid_colors": [
+        "Blue",
+        "Black"
+      ]
+    },
+    {
+      "code": "SSE",
+      "name": "South-South-East",
+      "start": 146.25,
+      "end": 168.75,
+      "element": "Fire",
+      "attribute": "Power & Confidence",
+      "rec_colors": [
+        "Red",
+        "Orange",
+        "Copper"
+      ],
+      "avoid_colors": [
+        "Blue",
+        "Black"
+      ]
+    },
+    {
+      "code": "S",
+      "name": "South",
+      "start": 168.75,
+      "end": 191.25,
+      "element": "Fire",
+      "attribute": "Relaxation & Fame",
+      "rec_colors": [
+        "Red",
+        "Pink",
+        "Beige"
+      ],
+      "avoid_colors": [
+        "Blue",
+        "Black"
+      ]
+    },
+    {
+      "code": "SSW",
+      "name": "South-South-West",
+      "start": 191.25,
+      "end": 213.75,
+      "element": "Earth",
+      "attribute": "Expenditure & Disposal",
+      "rec_colors": [
+        "Yellow",
+        "Beige",
+        "Cream"
+      ],
+      "avoid_colors": [
+        "Green",
+        "Blue"
+      ]
+    },
+    {
+      "code": "SW",
+      "name": "South-West",
+      "start": 213.75,
+      "end": 236.25,
+      "element": "Earth",
+      "attribute": "Relationships & Skills",
+      "rec_colors": [
+        "Yellow",
+        "Cream",
+        "Earthy"
+      ],
+      "avoid_colors": [
+        "Green",
+        "Red",
+        "Blue"
+      ]
+    },
+    {
+      "code": "WSW",
+      "name": "West-South-West",
+      "start": 236.25,
+      "end": 258.75,
+      "element": "Space",
+      "attribute": "Education & Savings",
+      "rec_colors": [
+        "White",
+        "Grey",
+        "Yellow"
+      ],
+      "avoid_colors": [
+        "Green",
+        "Red"
+      ]
+    },
+    {
+      "code": "W",
+      "name": "West",
+      "start": 258.75,
+      "end": 281.25,
+      "element": "Space",
+      "attribute": "Gains & Profits",
+      "rec_colors": [
+        "White",
+        "Silver",
+        "Grey"
+      ],
+      "avoid_colors": [
+        "Green",
+        "Red"
+      ]
+    },
+    {
+      "code": "WNW",
+      "name": "West-North-West",
+      "start": 281.25,
+      "end": 303.75,
+      "element": "Space",
+      "attribute": "Depression & Detox",
+      "rec_colors": [
+        "White",
+        "Grey",
+        "Off-White"
+      ],
+      "avoid_colors": [
+        "Green",
+        "Red",
+        "Yellow"
+      ]
+    },
+    {
+      "code": "NW",
+      "name": "North-West",
+      "start": 303.75,
+      "end": 326.25,
+      "element": "Space",
+      "attribute": "Support & Banking",
+      "rec_colors": [
+        "White",
+        "Grey",
+        "Blue"
+      ],
+      "avoid_colors": [
+        "Green",
+        "Red"
+      ]
+    },
+    {
+      "code": "NNW",
+      "name": "North-North-West",
+      "start": 326.25,
+      "end": 348.75,
+      "element": "Water",
+      "attribute": "Attraction & Sex",
+      "rec_colors": [
+        "Blue",
+        "White",
+        "Silver"
+      ],
+      "avoid_colors": [
+        "Red",
+        "Yellow"
+      ]
+    }
+  ],
+  "padas_32": [
+    {
+      "code": "N5",
+      "devta": "SOMA",
+      "start": 0.0,
+      "end": 11.25,
+      "status": "CAUTION",
+      "effect": "Religious mindset and steady wealth"
+    },
+    {
+      "code": "N6",
+      "devta": "BHUJANGA",
+      "start": 11.25,
+      "end": 22.5,
+      "status": "CAUTION",
+      "effect": "Non-conventional behaviour or friction"
+    },
+    {
+      "code": "N7",
+      "devta": "ADITI",
+      "start": 22.5,
+      "end": 33.75,
+      "status": "CAUTION",
+      "effect": "Variable domestic harmony"
+    },
+    {
+      "code": "N8",
+      "devta": "DITI",
+      "start": 33.75,
+      "end": 45.0,
+      "status": "CAUTION",
+      "effect": "Good bank balance and savings"
+    },
+    {
+      "code": "E1",
+      "devta": "SHIKHI",
+      "start": 45.0,
+      "end": 56.25,
+      "status": "VIOLATION",
+      "effect": "Fire hazard or unexpected losses"
+    },
+    {
+      "code": "E2",
+      "devta": "PARJANYA",
+      "start": 56.25,
+      "end": 67.5,
+      "status": "CAUTION",
+      "effect": "Wasteful expenditure"
+    },
+    {
+      "code": "E3",
+      "devta": "JAYANTA",
+      "start": 67.5,
+      "end": 78.75,
+      "status": "PASS",
+      "effect": "BEST MahaVastu Entrance (E3 \u2014 JAYANTA): Highly auspicious for prosperity and stability."
+    },
+    {
+      "code": "E4",
+      "devta": "MAHENDRA",
+      "start": 78.75,
+      "end": 90.0,
+      "status": "PASS",
+      "effect": "BEST MahaVastu Entrance (E4 \u2014 MAHENDRA): Highly auspicious for prosperity and stability."
+    },
+    {
+      "code": "E5",
+      "devta": "SURYA",
+      "start": 90.0,
+      "end": 101.25,
+      "status": "CAUTION",
+      "effect": "Excess aggression or short temper"
+    },
+    {
+      "code": "E6",
+      "devta": "SATYA",
+      "start": 101.25,
+      "end": 112.5,
+      "status": "CAUTION",
+      "effect": "Unreliable commitments"
+    },
+    {
+      "code": "E7",
+      "devta": "BHRISHA",
+      "start": 112.5,
+      "end": 123.75,
+      "status": "VIOLATION",
+      "effect": "Insensitivity and restlessness"
+    },
+    {
+      "code": "E8",
+      "devta": "ANTARIKSHA",
+      "start": 123.75,
+      "end": 135.0,
+      "status": "VIOLATION",
+      "effect": "Accidents or financial setbacks"
+    },
+    {
+      "code": "S1",
+      "devta": "ANIL",
+      "start": 135.0,
+      "end": 146.25,
+      "status": "CAUTION",
+      "effect": "Negative effects on progeny/stability"
+    },
+    {
+      "code": "S2",
+      "devta": "PUSHA",
+      "start": 146.25,
+      "end": 157.5,
+      "status": "CAUTION",
+      "effect": "Subservience or routine struggle"
+    },
+    {
+      "code": "S3",
+      "devta": "VITATHA",
+      "start": 157.5,
+      "end": 168.75,
+      "status": "PASS",
+      "effect": "BEST MahaVastu Entrance (S3 \u2014 VITATHA): Highly auspicious for prosperity and stability."
+    },
+    {
+      "code": "S4",
+      "devta": "GRIHAKSHAT",
+      "start": 168.75,
+      "end": 180.0,
+      "status": "PASS",
+      "effect": "BEST MahaVastu Entrance (S4 \u2014 GRIHAKSHAT): Highly auspicious for prosperity and stability."
+    },
+    {
+      "code": "S5",
+      "devta": "YAMA",
+      "start": 180.0,
+      "end": 191.25,
+      "status": "VIOLATION",
+      "effect": "Debts and blocked mind"
+    },
+    {
+      "code": "S6",
+      "devta": "GANDHARVA",
+      "start": 191.25,
+      "end": 202.5,
+      "status": "VIOLATION",
+      "effect": "Poverty or instability"
+    },
+    {
+      "code": "S7",
+      "devta": "BHRINGRAJ",
+      "start": 202.5,
+      "end": 213.75,
+      "status": "VIOLATION",
+      "effect": "Wasted efforts and drain"
+    },
+    {
+      "code": "S8",
+      "devta": "MRIGA",
+      "start": 213.75,
+      "end": 225.0,
+      "status": "VIOLATION",
+      "effect": "Disconnection from family/society"
+    },
+    {
+      "code": "W1",
+      "devta": "PITRA",
+      "start": 225.0,
+      "end": 236.25,
+      "status": "VIOLATION",
+      "effect": "Deterioration of wealth and longevity"
+    },
+    {
+      "code": "W2",
+      "devta": "DAUWARIK",
+      "start": 236.25,
+      "end": 247.5,
+      "status": "CAUTION",
+      "effect": "Career instability"
+    },
+    {
+      "code": "W3",
+      "devta": "SUGRIVA",
+      "start": 247.5,
+      "end": 258.75,
+      "status": "PASS",
+      "effect": "BEST MahaVastu Entrance (W3 \u2014 SUGRIVA): Highly auspicious for prosperity and stability."
+    },
+    {
+      "code": "W4",
+      "devta": "PUSHPADANTA",
+      "start": 258.75,
+      "end": 270.0,
+      "status": "PASS",
+      "effect": "BEST MahaVastu Entrance (W4 \u2014 PUSHPADANTA): Highly auspicious for prosperity and stability."
+    },
+    {
+      "code": "W5",
+      "devta": "VARUNA",
+      "start": 270.0,
+      "end": 281.25,
+      "status": "CAUTION",
+      "effect": "Perfectionism and steady gains"
+    },
+    {
+      "code": "W6",
+      "devta": "ASURA",
+      "start": 281.25,
+      "end": 292.5,
+      "status": "VIOLATION",
+      "effect": "Mental depression and expectations"
+    },
+    {
+      "code": "W7",
+      "devta": "SHOSHA",
+      "start": 292.5,
+      "end": 303.75,
+      "status": "VIOLATION",
+      "effect": "Inauspicious; loss of happiness/addiction"
+    },
+    {
+      "code": "W8",
+      "devta": "PAPAYAKSHMA",
+      "start": 303.75,
+      "end": 315.0,
+      "status": "VIOLATION",
+      "effect": "Health/legal troubles"
+    },
+    {
+      "code": "N1",
+      "devta": "ROGA",
+      "start": 315.0,
+      "end": 326.25,
+      "status": "VIOLATION",
+      "effect": "Vulnerability to illness or enemies"
+    },
+    {
+      "code": "N2",
+      "devta": "AHI",
+      "start": 326.25,
+      "end": 337.5,
+      "status": "CAUTION",
+      "effect": "Jealousy and rivalry"
+    },
+    {
+      "code": "N3",
+      "devta": "MUKHYA",
+      "start": 337.5,
+      "end": 348.75,
+      "status": "PASS",
+      "effect": "BEST MahaVastu Entrance (N3 \u2014 MUKHYA): Highly auspicious for prosperity and stability."
+    },
+    {
+      "code": "N4",
+      "devta": "BHALLAT",
+      "start": 348.75,
+      "end": 360.0,
+      "status": "PASS",
+      "effect": "BEST MahaVastu Entrance (N4 \u2014 BHALLAT): Highly auspicious for prosperity and stability."
+    }
+  ],
+  "thresholds": {
+    "zone_area_ideal_pct": 6.25,
+    "cut_threshold_pct": 4.75,
+    "extended_threshold_pct": 7.75,
+    "status": "provisional_awaiting_expert_confirmation"
+  },
+  "auo_rules": {
+    "wc_seat": {
+      "ideal": [
+        "SSW",
+        "WNW"
+      ],
+      "caution": [
+        "ESE"
+      ],
+      "avoid": [
+        "N",
+        "NNE",
+        "NE",
+        "ENE",
+        "E",
+        "SE",
+        "SSE",
+        "S",
+        "SW",
+        "WSW",
+        "W",
+        "NW",
+        "NNW"
+      ]
+    },
+    "gas_stove": {
+      "ideal": [
+        "SE",
+        "SSE"
+      ],
+      "caution": [
+        "S",
+        "W",
+        "NW"
+      ],
+      "avoid": [
+        "N",
+        "NNE",
+        "NE",
+        "ENE",
+        "E",
+        "ESE",
+        "SSW",
+        "SW",
+        "WSW",
+        "WNW",
+        "NNW"
+      ]
+    },
+    "pooja": {
+      "ideal": [
+        "E",
+        "NE",
+        "W"
+      ],
+      "caution": [
+        "N",
+        "NNE",
+        "WSW",
+        "NW"
+      ],
+      "avoid": [
+        "SSW",
+        "WNW",
+        "ESE",
+        "SE",
+        "SSE",
+        "S",
+        "SW"
+      ]
+    },
+    "bedroom": {
+      "ideal": [
+        "SW",
+        "S",
+        "W",
+        "NW"
+      ],
+      "caution": [
+        "E",
+        "SSE",
+        "WSW",
+        "N"
+      ],
+      "avoid": [
+        "SSW",
+        "WNW",
+        "ESE",
+        "NE",
+        "SE"
+      ]
+    },
+    "bed": {
+      "ideal": [
+        "SW",
+        "S",
+        "W",
+        "NW"
+      ],
+      "caution": [
+        "E",
+        "N",
+        "WSW"
+      ],
+      "avoid": [
+        "SSW",
+        "WNW",
+        "ESE",
+        "NE",
+        "SE"
+      ]
+    },
+    "lift": {
+      "ideal": [
+        "ESE",
+        "SE",
+        "S",
+        "W",
+        "NW"
+      ],
+      "caution": [
+        "SSW",
+        "SW",
+        "WSW",
+        "WNW"
+      ],
+      "avoid": [
+        "NE",
+        "NNE",
+        "N",
+        "ENE",
+        "E"
+      ]
+    },
+    "staircase": {
+      "ideal": [
+        "ESE",
+        "S",
+        "SW",
+        "W",
+        "SSW",
+        "WNW"
+      ],
+      "caution": [
+        "SE",
+        "SSE",
+        "WSW",
+        "NW"
+      ],
+      "avoid": [
+        "NE",
+        "NNE",
+        "N",
+        "ENE",
+        "E",
+        "NNW"
+      ]
+    }
+  }
+}

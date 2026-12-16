@@ -1,0 +1,89 @@
+{
+  "version": "1.0.0",
+  "rules": [
+    {
+      "id": "REM-WC-01",
+      "room_type": "wc_seat",
+      "trigger_status": [
+        "VIOLATION"
+      ],
+      "remedy_type": "non_structural",
+      "title": "Elemental Metal Strip Balancing",
+      "description": "Install zone-appropriate metal strip around WC seat perimeter without altering structural plumbing.",
+      "changes_geometry": false
+    },
+    {
+      "id": "REM-WC-02",
+      "room_type": "wc_seat",
+      "trigger_status": [
+        "VIOLATION"
+      ],
+      "remedy_type": "structural",
+      "title": "Relocate WC Seat to SSW or WNW",
+      "description": "Physically shift commode seat coordinates into SSW or WNW zone.",
+      "changes_geometry": true,
+      "target_zone": "SSW"
+    },
+    {
+      "id": "REM-STOVE-01",
+      "room_type": "gas_stove",
+      "trigger_status": [
+        "VIOLATION",
+        "CAUTION"
+      ],
+      "remedy_type": "non_structural",
+      "title": "Zone-Aligned Counter Stone",
+      "description": "Place appropriate elemental stone slab beneath burner to balance fire element.",
+      "changes_geometry": false
+    },
+    {
+      "id": "REM-STOVE-02",
+      "room_type": "gas_stove",
+      "trigger_status": [
+        "VIOLATION"
+      ],
+      "remedy_type": "structural",
+      "title": "Shift Stove to SE / SSE",
+      "description": "Relocate cooking burner to South-East fire zone.",
+      "changes_geometry": true,
+      "target_zone": "SE"
+    },
+    {
+      "id": "REM-ENT-01",
+      "room_type": "entrance",
+      "trigger_status": [
+        "VIOLATION",
+        "CAUTION"
+      ],
+      "remedy_type": "non_structural",
+      "title": "Threshold Metal Strip Treatment",
+      "description": "Apply elemental threshold treatment per consultant protocol.",
+      "changes_geometry": false
+    },
+    {
+      "id": "REM-BED-01",
+      "room_type": "bedroom",
+      "trigger_status": [
+        "VIOLATION"
+      ],
+      "remedy_type": "structural",
+      "title": "Reassign Bedroom to SW / S / W",
+      "description": "Reallocate sleeping activity to South-West or South stability zone.",
+      "changes_geometry": true,
+      "target_zone": "SW"
+    },
+    {
+      "id": "REM-POOJA-01",
+      "room_type": "pooja",
+      "trigger_status": [
+        "VIOLATION",
+        "CAUTION"
+      ],
+      "remedy_type": "structural",
+      "title": "Relocate Pooja to NE / East / West",
+      "description": "Shift worship unit to North-East or East.",
+      "changes_geometry": true,
+      "target_zone": "NE"
+    }
+  ]
+}

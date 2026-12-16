@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MahaVastu Planner v11 — Color-Coded Marking & Consolidated Review</title>
+  <link rel="stylesheet" href="/assets/css/styles.css?v=11" />
+</head>
+<body>
+  <header>
+    <h1>MahaVastu Planner <span style="font-size:11px;color:#94a3b8">v11</span></h1>
+    <div class="stepper">
+      <span id="step1Badge" class="step active">1. Inputs</span>
+      <span id="step2Badge" class="step">2. Upload &amp; Lock</span>
+      <span id="step3Badge" class="step">3. Mark &amp; Consolidated Review</span>
+    </div>
+    <button class="secondary" onclick="openInputsModal()">Edit Inputs</button>
+    <label class="upload-btn">Upload Floor Plan (PDF/PNG/JPG)
+      <input id="fpUpload" type="file" accept=".pdf,image/png,image/jpeg" multiple onchange="handleFloorPlanUpload(event)" hidden />
+    </label>
+    <select id="pageSelect" onchange="switchFloorPage()" style="display:none"></select>
+    <button id="btnTracePlot" class="secondary" onclick="toggleTracePlotMode()" disabled>Trace Plot Corners</button>
+    <button id="btnLockProtractor" class="secondary" onclick="toggleProtractorLock()" disabled>OK — Lock Protractor</button>
+    <button id="btnAnalyze" class="confirm-btn" onclick="confirmAndRunAnalysis()" disabled>Get Consolidated Review</button>
+    <button id="btnDownloadPdf" onclick="downloadCompactPDF()" disabled>Download Floor-by-Floor PDF</button>
+  </header>
+
+  <div class="workspace">
+    <!-- LEFT: Protractor Alignment + Color-Coded Object Palette -->
+    <aside>
+      <h2>1. Plot Boundary &amp; Protractor (N = Bottom)</h2>
+      <div class="card">
+        <p id="lockStatusMsg" style="font-size:11px;color:#f59e0b;margin-bottom:6px">
+          1) Trace plot corners (optional) or drag protractor to plot center.<br/>
+          2) Rotate red <b>N 0°</b> handle, then click <b>OK — Lock Protractor</b>.
+        </p>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-bottom:6px">
+          <button id="btnTraceSide" class="secondary" onclick="toggleTracePlotMode()" disabled>Trace Plot Corners</button>
+          <button id="btnClearPlot" class="secondary" onclick="clearTracedPlot()" disabled>Clear Boundary</button>
+        </div>
+
+        <label>Rotate Protractor (°): <input id="rotNum" type="number" step="1" min="-180" max="180" value="0" oninput="setRotationFromInput()" style="width:60px;padding:2px 5px" disabled /></label>
+        <input id="rotSlider" type="range" min="-180" max="180" value="0" oninput="updateProtractorOnly()" style="width:100%;margin-top:4px" disabled />
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:4px">
+          <button class="secondary nudge-btn" onclick="nudgeRotation(-5)" disabled>-5°</button>
+          <button class="secondary nudge-btn" onclick="nudgeRotation(-1)" disabled>-1°</button>
+          <button class="secondary nudge-btn" onclick="nudgeRotation(1)" disabled>+1°</button>
+          <button class="secondary nudge-btn" onclick="nudgeRotation(5)" disabled>+5°</button>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:4px">
+          <button class="secondary nudge-btn" onclick="setRotation(0)" disabled>N Bottom (0°)</button>
+          <button class="secondary nudge-btn" onclick="setRotation(180)" disabled>N Top (180°)</button>
+        </div>
+
+        <hr style="border-color:#334155;margin:7px 0"/>
+        <label>Center X: <span id="cxVal">0 px</span> | Y: <span id="cyVal">0 px</span></label>
+        <input id="cxSlider" type="range" min="-300" max="300" value="0" oninput="updateProtractorOnly()" style="width:100%" disabled />
+        <input id="cySlider" type="range" min="-300" max="300" value="0" oninput="updateProtractorOnly()" style="width:100%" disabled />
+        <label style="margin-top:4px;display:block">Scale: <span id="scaleVal">100%</span> | Opacity: <span id="opacVal">85%</span></label>
+        <input id="scaleSlider" type="range" min="40" max="180" value="100" oninput="updateProtractorOnly()" style="width:100%" disabled />
+        <input id="opacSlider" type="range" min="15" max="100" value="85" oninput="updateProtractorOnly()" style="width:100%" disabled />
+
+        <button id="btnLockSide" class="confirm-btn" style="width:100%;margin-top:8px" onclick="toggleProtractorLock()" disabled>OK — Fix &amp; Lock Protractor</button>
+      </div>
+
+      <h2>2. Select Color-Coded Tool &amp; Click Plan</h2>
+      <div class="card">
+        <p style="font-size:11px;color:#94a3b8;margin-bottom:6px">Pick a category below, then click on the floor plan to drop points. When done, click <b>Get Consolidated Review</b>.</p>
+        <div class="mark-grid">
+          <button class="mark-btn active" data-type="entrance" onclick="selectMarkType('entrance', this)" disabled><span class="cat-dot" style="background:#0ea5e9"></span>Main Door</button>
+          <button class="mark-btn" data-type="wc_seat" onclick="selectMarkType('wc_seat', this)" disabled><span class="cat-dot" style="background:#a855f7"></span>Toilet / WC</button>
+          <button class="mark-btn" data-type="pooja" onclick="selectMarkType('pooja', this)" disabled><span class="cat-dot" style="background:#f59e0b"></span>Pooja Room</button>
+          <button class="mark-btn" data-type="gas_stove" onclick="selectMarkType('gas_stove', this)" disabled><span class="cat-dot" style="background:#f97316"></span>Kitchen / Stove</button>
+          <button class="mark-btn" data-type="bed" onclick="selectMarkType('bed', this)" disabled><span class="cat-dot" style="background:#6366f1"></span>Bed / Bedroom</button>
+          <button class="mark-btn" data-type="staircase" onclick="selectMarkType('staircase', this)" disabled><span class="cat-dot" style="background:#14b8a6"></span>Staircase</button>
+          <button class="mark-btn" data-type="lift" onclick="selectMarkType('lift', this)" disabled><span class="cat-dot" style="background:#ec4899"></span>Lift</button>
+          <button class="mark-btn" data-type="living" onclick="selectMarkType('living', this)" disabled><span class="cat-dot" style="background:#84cc16"></span>Living / Dining</button>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:6px">
+          <button id="btnUndoMark" class="secondary" onclick="undoLastMarker()" disabled>Undo Last</button>
+          <button id="btnClearMarks" class="secondary" onclick="clearFloorMarkers()" disabled>Clear All</button>
+        </div>
+      </div>
+
+      <h2>Stilt + G+3 Floor Schedule</h2>
+      <div class="card" id="floorSchedBox">
+        <div class="fl-row"><span>Stilt Floor:</span><input id="fl0" value="Parking + Lift + Stairs"/></div>
+        <div class="fl-row"><span>1st Floor Houses:</span><input id="fl1" type="number" min="0" max="4" value="2" style="width:55px"/></div>
+        <div class="fl-row"><span>2nd Floor Houses:</span><input id="fl2" type="number" min="0" max="4" value="2" style="width:55px"/></div>
+        <div class="fl-row"><span>3rd Floor Houses:</span><input id="fl3" type="number" min="0" max="4" value="1" style="width:55px"/></div>
+        <div class="fl-row"><span>4th Floor Houses:</span><input id="fl4" type="number" min="0" max="4" value="1" style="width:55px"/></div>
+      </div>
+    </aside>
+
+    <!-- CENTER: Floor Plan Canvas + Protractor + Color-Coded Markers -->
+    <main class="canvas-wrap">
+      <div id="emptyState" class="empty-state">
+        <h2>Step 2: Upload Your Floor Plan</h2>
+        <p>Upload a floor plan (PDF, PNG, or JPEG). Align &amp; lock the 360° Protractor (<b>N 0° at Bottom</b>), select each color-coded tool (Main Door, Toilet, Pooja, Stove, Bed, Stairs, Lift) to mark your points, then click <b>Get Consolidated Review</b>.</p>
+        <label class="upload-btn" style="margin-top:12px;display:inline-block">Choose Floor Plan File(s)
+          <input type="file" accept=".pdf,image/png,image/jpeg" multiple onchange="handleFloorPlanUpload(event)" hidden />
+        </label>
+      </div>
+      <div class="stage" id="stage" style="display:none">
+        <img id="fpImg" alt="" />
+        <svg id="cadSvg" viewBox="0 0 800 800"></svg>
+      </div>
+    </main>
+
+    <!-- RIGHT: Consolidated MahaVastu Review -->
+    <aside class="right">
+      <h2>Consolidated MahaVastu Review</h2>
+      <div id="summaryBar" class="summary-bar" style="display:none">
+        <div class="stat-box pass"><div class="num" id="cntPass">0</div><div class="lbl">Good (Pass)</div></div>
+        <div class="stat-box caut"><div class="num" id="cntCaut">0</div><div class="lbl">Caution</div></div>
+        <div class="stat-box viol"><div class="num" id="cntViol">0</div><div class="lbl">Defect</div></div>
+      </div>
+
+      <div id="cutExtBox" class="card" style="color:#94a3b8;font-size:11.5px">
+        Cut &amp; Extended zones will appear here after clicking <b>Get Consolidated Review</b>.
+      </div>
+
+      <div id="analysisPlaceholder" class="card" style="color:#94a3b8">
+        1. Lock the protractor.<br/>
+        2. Pick each color-coded tool on the left (Main Door, Toilet, Pooja, Stove, Bed, Stairs, Lift) and click on the floor plan.<br/>
+        3. Click <b>Get Consolidated Review</b> for the complete grouped assessment &amp; authentic remedies.
+      </div>
+      <div id="objList"></div>
+      <div id="remList"></div>
+
+      <h2>KP Astrology Chart &amp; Impact</h2>
+      <div id="kpChartBox" class="card" style="text-align:center;color:#94a3b8">
+        KP Chart will appear here after <b>Get Consolidated Review</b> (if DOB, Time, Lat &amp; Lon entered).
+      </div>
+      <div id="kpImpactBox"></div>
+    </aside>
+  </div>
+
+  <div class="hud">
+    <span id="hudHint">v11 | Distinct Color per Category + ✓/!/✕ Vastu Status Badge on every placed point</span>
+    <span id="hudLive" style="margin-left:auto;color:#38bdf8">Waiting for inputs &amp; floor plan</span>
+  </div>
+
+  <!-- STEP 1: INPUT-FIRST MODAL -->
+  <div id="inputsModal" class="modal">
+    <div class="modal-card">
+      <h2>Step 1: Project &amp; KP Astrology Inputs</h2>
+      <div class="grid-2">
+        <div><label>Project Name</label><input id="inName" value="Smith Residence" style="width:100%"/></div>
+        <div><label>Facing</label><select id="inFacing" style="width:100%"><option>North</option><option>East</option><option>South</option><option>West</option></select></div>
+        <div><label>Plot Width (ft)</label><input id="inW" type="number" step="0.1" value="40" style="width:100%"/></div>
+        <div><label>Plot Length (ft)</label><input id="inL" type="number" step="0.1" value="60" style="width:100%"/></div>
+      </div>
+      <hr style="border-color:#334155;margin:10px 0"/>
+      <h3 style="font-size:13px;color:#38bdf8;margin-bottom:6px">Optional KP Astrology Details (Latitude &amp; Longitude)</h3>
+      <div class="grid-2">
+        <div><label>Full Name</label><input id="kpName" placeholder="e.g. Smith" style="width:100%"/></div>
+        <div><label>Date of Birth</label><input id="kpDob" type="date" style="width:100%"/></div>
+        <div><label>Time of Birth</label><input id="kpTime" type="time" value="06:30" style="width:100%"/></div>
+        <div><label>Timezone Offset (hrs)</label><input id="kpTz" type="number" step="0.5" value="5.5" style="width:100%"/></div>
+        <div><label>Latitude (°N, e.g. 12.9716)</label><input id="kpLat" type="number" step="0.0001" placeholder="12.9716" style="width:100%"/></div>
+        <div><label>Longitude (°E, e.g. 77.5946)</label><input id="kpLon" type="number" step="0.0001" placeholder="77.5946" style="width:100%"/></div>
+      </div>
+      <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:14px">
+        <button onclick="saveInputsOnly()">Save Inputs &amp; Proceed to Upload</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/assets/js/config.js?v=11"></script>
+  <script src="/assets/js/api.js?v=11"></script>
+  <script src="/assets/js/app.js?v=11"></script>
+</body>
+</html>
